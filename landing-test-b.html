@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combo Trị liệu Nhận thức Hành vi Tích hợp Chánh niệm (MiCBT) — Ấn bản Bản quyền</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Archetype B: Bright Light Swiss Archival Print Publisher */
+      --white: #FFFFFF;
+      --paper: #F5F2EB;
+      --paper-light: #FAF8F4;
+      --sand: #ECE7D8;
+      --ink: #18181A;
+      --ink-soft: #414046;
+      --ink-muted: #6C6860;
+      --rule: #D6D0C4;
+      --rule-dark: #B6AFA2;
+      --crimson: #C81E1E;
+      --crimson-hover: #A61515;
+      --emerald: #0E7A5F;
+      --emerald-soft: #E8F4F0;
+      --zalo-blue: #0068FF;
+      --zalo-hover: #0052CC;
+
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max-w: 1160px;
+      --ease: 0.2s ease;
+    }
+
+    /* Strict border-radius: 0 everywhere — Swiss archival print grid */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.68;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color var(--ease), color var(--ease), border-color var(--ease), transform var(--ease);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Shared crisp square Swiss icon badge */
+    .ic-box {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--rule-dark);
+      background: var(--white);
+      color: var(--emerald);
+    }
+
+    .ic-box.is-crimson {
+      color: var(--crimson);
+    }
+
+    .ic-box.is-ink {
+      color: var(--ink);
+    }
+
+    .ic-box.is-sm {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ============================================================
+       1. BRIGHT SWISS PUBLISHER HEADER (#FFFFFF)
+       ============================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo-plaque {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-plaque img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .brand-imprint {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--rule);
+      padding-left: 14px;
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .nav-links a {
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-hotline {
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition: color var(--ease);
+    }
+
+    .header-hotline:hover {
+      color: var(--crimson);
+    }
+
+    .btn-header-order {
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      background: var(--crimson);
+      color: var(--white);
+      border: 1px solid var(--crimson);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-header-order:hover {
+      background: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    /* ============================================================
+       PILLAR 1A: HERO — BOOK-AS-OBJECT LIGHT ARCHIVAL (#F5F2EB)
+       ============================================================ */
+    .hero-band {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 44px 0 56px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+      gap: 52px;
+      align-items: start;
+    }
+
+    /* Interactive 3-Image Gallery */
+    .gallery-col {
+      position: sticky;
+      top: 82px;
+      min-width: 0;
+    }
+
+    .plate-frame {
+      background: var(--white);
+      border: 1px solid var(--rule-dark);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 8px 8px 0 var(--sand), 9px 9px 0 var(--rule-dark);
+    }
+
+    .plate-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .plate-frame.fit-contain {
+      padding: 16px;
+      background: var(--white);
+    }
+
+    .plate-frame.fit-contain img {
+      object-fit: contain;
+    }
+
+    .plate-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .plate-caption {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .thumb-btn {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 7px 6px;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .thumb-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .thumb-btn.active {
+      border-color: var(--ink);
+      background: var(--paper-light);
+      box-shadow: inset 0 0 0 1px var(--ink);
+      color: var(--ink);
+    }
+
+    .thumb-btn img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      background: var(--white);
+      padding: 2px;
+    }
+
+    .thumb-btn span {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* Hero Editorial Column */
+    .hero-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-value-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .hero-value-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .hero-value-bullets svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .eyebrow-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid #C5E0D7;
+      padding: 5px 11px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(25px, 3vw, 39px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .hero-rule {
+      width: 44px;
+      height: 2px;
+      background: var(--ink);
+      margin: 14px 0;
+    }
+
+    .hero-authors {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .hero-authors strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-synopsis {
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin-bottom: 20px;
+    }
+
+    /* 3-Tone Price Ledger (No Blinking, Strong Contrast) */
+    .hero-price-ledger {
+      background: var(--white);
+      border: 1px solid var(--rule-dark);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .price-row-hero {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .price-now-hero {
+      font-size: 34px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--crimson);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .price-old-hero {
+      font-size: 16.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: #8A857C;
+      text-decoration: line-through;
+    }
+
+    .badge-save-hero {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--emerald);
+      color: var(--white);
+      padding: 5px 11px;
+    }
+
+    .price-meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .price-meta-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-meta-list svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* Hero Action Buttons */
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: var(--crimson);
+      color: var(--white);
+      border: 1px solid var(--crimson);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .btn-zalo {
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 18px;
+      min-height: 48px;
+      background: var(--zalo-blue);
+      color: var(--white);
+      border: 1px solid var(--zalo-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .btn-zalo:hover {
+      background: var(--zalo-hover);
+      border-color: var(--zalo-hover);
+    }
+
+    .btn-outline {
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 12px 18px;
+      min-height: 48px;
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* Hero 3-Item Single-Line Icon Trust Strip */
+    .provenance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .prov-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       SHARED SWISS PRINT 25/75 EDITORIAL SPLIT SYSTEM
+       ============================================================ */
+    .band-white {
+      background: var(--white);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .band-paper {
+      background: var(--paper);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .band-sand {
+      background: var(--sand);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .chapter-pad {
+      padding: 58px 0;
+    }
+
+    .chapter-divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 44px 0;
+    }
+
+    .band-sand .chapter-divider {
+      border-top-color: var(--rule-dark);
+    }
+
+    .split-25-75 {
+      display: grid;
+      grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .rail-left {
+      position: sticky;
+      top: 84px;
+      min-width: 0;
+    }
+
+    .rail-rule {
+      width: 36px;
+      height: 2px;
+      background: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .rail-head-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .rail-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      display: block;
+    }
+
+    .rail-label {
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .rail-note {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .rail-right {
+      min-width: 0;
+    }
+
+    .chapter-heading {
+      font-size: clamp(22px, 2.4vw, 31px);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      max-width: 30ch;
+      color: var(--ink);
+    }
+
+    .chapter-lead {
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+      max-width: 64ch;
+      margin-bottom: 26px;
+    }
+
+    /* ============================================================
+       PILLAR 1B: TWO BOOK PLATES (#FFFFFF)
+       ============================================================ */
+    .book-plates-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .book-plate {
+      display: grid;
+      grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+      gap: 28px;
+      padding-top: 24px;
+      border-top: 1.5px solid var(--ink);
+      align-items: start;
+    }
+
+    .book-plate-media {
+      background: var(--paper);
+      border: 1px solid var(--rule-dark);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 5px 5px 0 var(--sand);
+    }
+
+    .book-plate-media img {
+      max-height: 240px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .book-plate-body {
+      min-width: 0;
+    }
+
+    .item-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .book-plate-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .book-plate-author {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .book-plate-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .book-plate-points li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .book-plate-points li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .colophon-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-dark);
+      border-left: 1px solid var(--rule-dark);
+      background: var(--paper-light);
+    }
+
+    .colophon-cell {
+      padding: 8px 11px;
+      border-right: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .colophon-cell span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    /* ============================================================
+       PILLAR 2: WHY BUY & 4 CLINICAL DIFFERENTIATORS (#F5F2EB)
+       ============================================================ */
+    .ruled-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+    }
+
+    .ruled-item {
+      border-top: 2px solid var(--ink);
+      padding-top: 16px;
+      min-width: 0;
+    }
+
+    .ruled-item-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ruled-item h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .ruled-item p {
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+    }
+
+    .editorial-manifesto {
+      margin-top: 26px;
+      padding: 18px 22px;
+      background: var(--white);
+      border: 1px solid var(--rule-dark);
+      border-left: 3px solid var(--emerald);
+    }
+
+    .editorial-manifesto strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .editorial-manifesto p {
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--ink-soft);
+    }
+
+    /* ============================================================
+       PILLAR 3: WHO IT IS FOR & FIT CHECK (#FFFFFF)
+       ============================================================ */
+    .reader-item {
+      border-top: 1px solid var(--rule-dark);
+      padding-top: 16px;
+      min-width: 0;
+    }
+
+    .reader-item h3 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .reader-item p {
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--ink-soft);
+    }
+
+    .fit-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .fit-col {
+      background: var(--paper-light);
+      border: 1px solid var(--rule-dark);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fit-col.is-yes {
+      border-top: 3px solid var(--emerald);
+    }
+
+    .fit-col.is-no {
+      border-top: 3px solid var(--ink-muted);
+    }
+
+    .fit-col-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .fit-col.is-yes .fit-col-head {
+      color: var(--emerald);
+    }
+
+    .fit-col.is-no .fit-col-head {
+      color: var(--ink-muted);
+    }
+
+    .fit-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .fit-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+
+    .fit-items li svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .fit-col.is-yes .fit-items li svg {
+      color: var(--emerald);
+    }
+
+    .fit-col.is-no .fit-items li svg {
+      color: var(--ink-muted);
+    }
+
+    .fit-items strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .fit-cta-wrap {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ============================================================
+       PILLAR 4: LEGITIMACY PROOF, OXFORD QUOTE & FAQ (#ECE7D8)
+       ============================================================ */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .verify-card {
+      background: var(--white);
+      border: 1px solid var(--rule-dark);
+      padding: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .verify-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .verify-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .oxford-quote-box {
+      background: var(--paper-light);
+      border: 1px solid var(--rule-dark);
+      border-left: 3px solid var(--ink);
+      padding: 20px 24px;
+    }
+
+    .praise-quote {
+      font-size: clamp(17.5px, 2vw, 22px);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .praise-cite {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--emerald);
+    }
+
+    /* Ruled FAQ */
+    .faq-ruled {
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .faq-row {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .faq-q {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .faq-a {
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--ink-soft);
+      max-width: 66ch;
+    }
+
+    /* ============================================================
+       PILLAR 5: ORDER DESK WITH ICON-EQUIPPED SPEC ROWS (#dat-mua)
+       ============================================================ */
+    .order-band {
+      background: var(--paper-light);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 58px 0 64px;
+    }
+
+    .order-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .order-header h2 {
+      font-size: clamp(22px, 2.6vw, 31px);
+      font-weight: 800;
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 28ch;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Left: Compact Icon-Equipped Colophon Summary */
+    .colophon-desk {
+      background: var(--paper);
+      border: 1px solid var(--rule-dark);
+      padding: 22px;
+    }
+
+    .colophon-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .summary-book-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      margin-bottom: 16px;
+    }
+
+    .summary-book-row img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+
+    .summary-price-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .price-now-light {
+      font-size: 18.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--crimson);
+    }
+
+    .price-old-light {
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      color: #8A857C;
+      text-decoration: line-through;
+    }
+
+    .badge-save-light {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--emerald);
+      color: var(--white);
+      padding: 2px 7px;
+    }
+
+    .spec-ledger {
+      border-top: 1.5px solid var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .spec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+      padding-top: 1px;
+    }
+
+    .spec-label svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .spec-val {
+      text-align: right;
+      color: var(--ink-soft);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .disclaimer-box {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      padding-top: 6px;
+    }
+
+    /* Right: Archival COD Order Form */
+    .order-form-desk {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      padding: 26px;
+      box-shadow: 7px 7px 0 var(--sand);
+    }
+
+    .order-form-desk h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .order-form-lead {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+      min-width: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--rule-dark);
+      background: var(--paper-light);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: border-color var(--ease), background-color var(--ease);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--crimson);
+      background: var(--white);
+    }
+
+    .qty-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule-dark);
+      margin-bottom: 14px;
+    }
+
+    .qty-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qty-val {
+      font-size: 15.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .calc-ledger {
+      background: var(--paper);
+      border: 1px solid var(--rule-dark);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 0;
+      color: var(--ink-soft);
+    }
+
+    .calc-row span:last-child {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .calc-row.is-save {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .calc-row.is-total {
+      border-top: 1.5px solid var(--ink);
+      margin-top: 7px;
+      padding-top: 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .calc-row.is-total span:last-child {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .btn-submit-cod {
+      width: 100%;
+      padding: 14px 20px;
+      min-height: 50px;
+      background: var(--crimson);
+      color: var(--white);
+      border: 1.5px solid var(--crimson);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .btn-submit-cod:hover {
+      background: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .cod-notes {
+      list-style: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .cod-notes li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .cod-notes svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       COMPACT LIGHT FOOTER (#F5F2EB) — ZERO EXTERNAL LINKS
+       ============================================================ */
+    .site-footer {
+      background: var(--paper);
+      color: var(--ink);
+      padding-top: 26px;
+    }
+
+    .footer-grid {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 22px;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .footer-col h5 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .footer-contact {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+
+    .footer-contact strong {
+      color: var(--ink);
+    }
+
+    .footer-bar {
+      background: var(--sand);
+      border-top: 1px solid var(--rule-dark);
+      padding: 11px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       FLOATING ZALO + BACK-TO-TOP (SHARP 0px ARCHIVAL SQUARES)
+       ============================================================ */
+    .floating-rail {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fab-zalo {
+      width: 44px;
+      height: 44px;
+      background: var(--zalo-blue);
+      color: var(--white);
+      border: 1px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 0 rgba(24, 24, 26, 0.22);
+      transition: transform var(--ease), background-color var(--ease);
+    }
+
+    .fab-zalo:hover {
+      background: var(--zalo-hover);
+      transform: translateY(-2px);
+    }
+
+    .fab-top {
+      width: 42px;
+      height: 42px;
+      background: var(--ink);
+      color: var(--white);
+      border: 1px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 3px 3px 0 rgba(24, 24, 26, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity var(--ease), transform var(--ease), background-color var(--ease);
+    }
+
+    .fab-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .fab-top:hover {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    /* ============================================================
+       TABLET & MOBILE-FIRST TIGHT LAYOUT (<= 640px — ZERO DEAD SPACE)
+       ============================================================ */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split-25-75,
+      .order-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .gallery-col,
+      .rail-left {
+        position: static;
+      }
+
+      .gallery-col {
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .brand-imprint,
+      .nav-links,
+      .header-hotline {
+        display: none;
+      }
+
+      .logo-plaque img {
+        height: 36px;
+      }
+
+      .book-plate {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .book-plate-media {
+        max-width: 240px;
+      }
+
+      .ruled-2col,
+      .verify-grid,
+      .fit-ledger,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container,
+      .header-inner {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .header-inner {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .btn-header-order {
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+
+      /* Tight, crisp section spacing — zero wasted vertical whitespace */
+      .hero-band {
+        padding: 18px 0 28px;
+      }
+
+      .hero-grid {
+        gap: 18px;
+      }
+
+      .plate-frame {
+        box-shadow: 5px 5px 0 var(--sand), 6px 6px 0 var(--rule-dark);
+      }
+
+      .plate-caption {
+        margin-top: 12px;
+        font-size: 10.5px;
+      }
+
+      .thumb-strip {
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .thumb-btn img {
+        height: 44px;
+      }
+
+      .hero-title {
+        font-size: 24px;
+      }
+
+      .hero-rule {
+        margin: 10px 0;
+      }
+
+      .hero-synopsis {
+        margin-bottom: 14px;
+        font-size: 14.5px;
+      }
+
+      .hero-price-ledger {
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+
+      .price-now-hero {
+        font-size: 28px;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .btn-primary,
+      .btn-zalo,
+      .btn-outline {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .provenance-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding-top: 12px;
+      }
+
+      .prov-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        font-size: 11.5px;
+      }
+
+      .chapter-pad {
+        padding: 28px 0;
+      }
+
+      .chapter-divider {
+        margin: 24px 0;
+      }
+
+      .split-25-75 {
+        gap: 14px;
+      }
+
+      .rail-rule {
+        margin-bottom: 8px;
+      }
+
+      .rail-note {
+        margin-top: 6px;
+      }
+
+      .chapter-heading {
+        font-size: 21px;
+        margin-bottom: 8px;
+      }
+
+      .chapter-lead {
+        font-size: 14.5px;
+        margin-bottom: 16px;
+      }
+
+      .book-plates-stack {
+        gap: 20px;
+      }
+
+      .book-plate {
+        padding-top: 16px;
+        gap: 14px;
+      }
+
+      .book-plate-media {
+        max-width: 190px;
+        padding: 10px;
+      }
+
+      .book-plate-media img {
+        max-height: 190px;
+      }
+
+      .colophon-mini {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .colophon-cell {
+        padding: 7px 9px;
+        font-size: 12px;
+      }
+
+      .ruled-2col,
+      .verify-grid,
+      .fit-ledger {
+        gap: 14px;
+      }
+
+      .ruled-item,
+      .reader-item {
+        padding-top: 12px;
+      }
+
+      .editorial-manifesto,
+      .verify-card,
+      .oxford-quote-box,
+      .fit-col {
+        padding: 14px;
+      }
+
+      .editorial-manifesto {
+        margin-top: 16px;
+      }
+
+      .verify-grid {
+        margin-bottom: 16px;
+      }
+
+      .faq-row {
+        padding: 12px 0;
+      }
+
+      /* Pillar 5 Checkout: ultra-compact mobile rhythm */
+      .order-band {
+        padding: 30px 0 36px;
+      }
+
+      .order-header {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        gap: 10px;
+      }
+
+      .order-grid {
+        gap: 16px;
+      }
+
+      .colophon-desk,
+      .order-form-desk {
+        padding: 14px;
+      }
+
+      .order-form-desk {
+        box-shadow: 4px 4px 0 var(--sand);
+      }
+
+      .summary-book-row {
+        padding: 10px;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .summary-book-row img {
+        width: 64px;
+        height: 64px;
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+        padding: 8px 0;
+      }
+
+      .spec-val {
+        text-align: left;
+        padding-left: 24px;
+      }
+
+      .form-2col {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .field {
+        margin-bottom: 11px;
+      }
+
+      .calc-ledger {
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+
+      .site-footer {
+        padding-top: 20px;
+      }
+
+      .footer-grid {
+        gap: 16px;
+        padding-bottom: 16px;
+      }
+
+      .floating-rail {
+        right: 10px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Reusable Crisp Inline SVG Sprite -->
+  <svg style="display:none;" aria-hidden="true">
+    <defs>
+      <symbol id="icon-zalo" viewBox="0 0 48 48">
+        <rect width="48" height="48" fill="#0068FF"/>
+        <path d="M24 8C14.6 8 7 14.7 7 23c0 4.5 2.2 8.5 5.8 11.3-.3 2.1-1.3 4.3-2.5 5.7 2.8-.2 5.9-1.2 8.1-2.5 1.8.4 3.7.7 5.6.7 9.4 0 17-6.7 17-15.2S33.4 8 24 8z" fill="#FFFFFF"/>
+        <text x="24" y="27.5" text-anchor="middle" fill="#0068FF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="-0.3">Zalo</text>
+      </symbol>
+      <symbol id="ic-books" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <line x1="9" y1="7" x2="16" y2="7"/>
+        <line x1="9" y1="11" x2="14" y2="11"/>
+      </symbol>
+      <symbol id="ic-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <rect x="3" y="3" width="18" height="18"/>
+        <line x1="3" y1="9" x2="8" y2="9"/>
+        <line x1="3" y1="15" x2="8" y2="15"/>
+        <line x1="12" y1="3" x2="12" y2="21"/>
+      </symbol>
+      <symbol id="ic-stamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <path d="M12 2l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4l3-3z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </symbol>
+      <symbol id="ic-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+        <polyline points="3.3 7 12 12 20.7 7"/>
+        <line x1="12" y1="22" x2="12" y2="12"/>
+      </symbol>
+      <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <polyline points="9 12 11 14 15 10"/>
+      </symbol>
+      <symbol id="ic-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <rect x="1" y="4" width="14" height="12"/>
+        <polygon points="15 8 20 8 23 11 23 16 15 16 15 8"/>
+        <circle cx="5.5" cy="18.5" r="2"/>
+        <circle cx="18.5" cy="18.5" r="2"/>
+      </symbol>
+      <symbol id="ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <polyline points="2 4 2 10 8 10"/>
+        <path d="M4.5 15a8.5 8.5 0 1 0 1.8-9L2 10"/>
+      </symbol>
+      <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+        <polyline points="20 6 9 17 4 12"/>
+      </symbol>
+      <symbol id="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </symbol>
+      <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <circle cx="12" cy="8" r="6"/>
+        <polyline points="8.5 13.5 7 22 12 19 17 22 15.5 13.5"/>
+      </symbol>
+      <symbol id="ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <circle cx="12" cy="12" r="9"/>
+        <polygon points="16 8 14 14 8 16 10 10 16 8"/>
+      </symbol>
+      <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </symbol>
+      <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <circle cx="12" cy="12" r="9"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>
+      </symbol>
+      <symbol id="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- BRIGHT SWISS PUBLISHER HEADER (#FFFFFF) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="logo-plaque">
+          <img src="https://cdn.hstatic.net/themes/200001104906/1001430937/14/logo.png?v=398" alt="Phật học Tinh hoa Thế giới" />
+        </span>
+        <span class="brand-imprint">Ấn bản Bản quyền · MiCBT</span>
+      </a>
+
+      <div class="header-nav">
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <a href="#inside-books">Chi tiết 2 cuốn</a>
+          <a href="#why-combo">Vì sao nên mua</a>
+          <a href="#readers">Dành cho ai</a>
+          <a href="#verify-legit">Bản quyền</a>
+        </nav>
+        <div class="header-actions">
+          <a href="tel:0902288526" class="header-hotline">090 228 8526</a>
+          <a href="#dat-mua" class="btn-header-order">Đặt trọn bộ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PILLAR 1A: HERO — PRODUCT OVERVIEW (#F5F2EB) -->
+  <section class="hero-band" id="product-hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Interactive 3-Image Archival Gallery -->
+        <div class="gallery-col">
+          <div class="plate-frame" id="mainImgBox">
+            <img id="mainImg" src="https://cdn.hstatic.net/products/200001104906/b__s_ch_tr__li_u_nh_n_th_c_h_nh_vi_0306058edb404058a682db19d1a36beb_master.jpg" alt="Combo sách Lý thuyết và Bài tập MiCBT" />
+          </div>
+          <div class="plate-caption">
+            <span id="plateLabel">HÌNH 01 — TRỌN BỘ 2 ẤN PHẨM</span>
+            <span>790 TRANG</span>
+          </div>
+          <div class="thumb-strip">
+            <button type="button" class="thumb-btn active" onclick="swapImg(this, 'https://cdn.hstatic.net/products/200001104906/b__s_ch_tr__li_u_nh_n_th_c_h_nh_vi_0306058edb404058a682db19d1a36beb_master.jpg', false, 'HÌNH 01 — TRỌN BỘ 2 ẤN PHẨM')">
+              <img src="https://cdn.hstatic.net/products/200001104906/b__s_ch_tr__li_u_nh_n_th_c_h_nh_vi_0306058edb404058a682db19d1a36beb_master.jpg" alt="Trọn bộ 2 cuốn MiCBT" />
+              <span>Trọn bộ 2 cuốn</span>
+            </button>
+            <button type="button" class="thumb-btn" onclick="swapImg(this, 'https://cdn.hstatic.net/products/200001104906/tri_lieu_nhan_thuc_hanh_vi_-_bia_1_f23999b34b6d45b9ae0676b0d6c6dd4b_master.jpg', true, 'HÌNH 02 — CUỐN 1: LÝ THUYẾT (522 TRANG)')">
+              <img src="https://cdn.hstatic.net/products/200001104906/tri_lieu_nhan_thuc_hanh_vi_-_bia_1_f23999b34b6d45b9ae0676b0d6c6dd4b_master.jpg" alt="Cuốn 1: Lý thuyết MiCBT" />
+              <span>Cuốn 1: Lý thuyết</span>
+            </button>
+            <button type="button" class="thumb-btn" onclick="swapImg(this, 'https://cdn.hstatic.net/products/200001104906/tri_lieu_nhan_thuc_hanh_vi_-_sach_bai_tap_-_bia_1_295fc713670e40e6aecae44516c70453_master.jpg', true, 'HÌNH 03 — CUỐN 2: BÀI TẬP (268 TRANG)')">
+              <img src="https://cdn.hstatic.net/products/200001104906/tri_lieu_nhan_thuc_hanh_vi_-_sach_bai_tap_-_bia_1_295fc713670e40e6aecae44516c70453_master.jpg" alt="Cuốn 2: Sách bài tập MiCBT" />
+              <span>Cuốn 2: Bài tập</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Headline, 3-Tone Price, 3 Value Bullets & Compact Trust Strip -->
+        <div class="hero-copy">
+          <div>
+            <div class="eyebrow-row">
+              <svg width="15" height="15" aria-hidden="true"><use href="#ic-stamp"/></svg>
+              <span>Tâm lý học thực chứng — 100% phi tôn giáo</span>
+            </div>
+            <h1 class="hero-title">Combo Trị liệu Nhận thức Hành vi <em>Tích hợp Chánh niệm (MiCBT)</em></h1>
+            <div class="hero-rule"></div>
+            <p class="hero-synopsis">
+              Trọn bộ 2 cuốn Lý thuyết &amp; Bài tập (790 trang) của <strong>TS. Bruno A. Cayoun</strong> &amp; <strong>GS. Andrea D. Grabovac</strong>.
+            </p>
+
+            <!-- 3-Tone Price Ledger -->
+            <div class="hero-price-ledger">
+              <div class="price-row-hero">
+                <span class="price-now-hero">482.800₫</span>
+                <span class="price-old-hero">568.000₫</span>
+                <span class="badge-save-hero">Tiết kiệm 85.200₫ (-15%)</span>
+              </div>
+            </div>
+
+            <ul class="hero-value-bullets">
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                <span>Chuyển ngữ bởi Thạc sĩ Tâm lý, chuẩn thuật ngữ và dễ đọc</span>
+              </li>
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                <span>Chuyển hóa từ cảm giác cơ thể thay vì ép suy nghĩ</span>
+              </li>
+              <li>
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                <span>Đáp ứng cả người tự rèn luyện lẫn giới chuyên môn</span>
+              </li>
+            </ul>
+
+            <div class="hero-cta-row">
+              <a href="#dat-mua" class="btn-primary">Đặt mua trọn bộ — 482.800₫</a>
+              <a href="https://zalo.me/0902288526" target="_blank" rel="noopener" class="btn-zalo">
+                <svg width="20" height="20" aria-hidden="true"><use href="#icon-zalo"/></svg>
+                <span>Zalo: 090 228 8526</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="provenance-grid">
+            <div class="prov-item">
+              <span class="ic-box is-sm" aria-hidden="true"><svg width="14" height="14"><use href="#ic-stamp"/></svg></span>
+              <span>Bản quyền chính hãng</span>
+            </div>
+            <div class="prov-item">
+              <span class="ic-box is-sm" aria-hidden="true"><svg width="14" height="14"><use href="#ic-box"/></svg></span>
+              <span>Đồng kiểm COD</span>
+            </div>
+            <div class="prov-item">
+              <span class="ic-box is-sm" aria-hidden="true"><svg width="14" height="14"><use href="#ic-refresh"/></svg></span>
+              <span>Đổi mới trong 48h</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLAR 1B: FULL DETAILS OF BOTH BOOKS (#FFFFFF) -->
+  <section class="band-white chapter-pad" id="inside-books">
+    <div class="container">
+      <div class="split-25-75">
+        <aside class="rail-left">
+          <div class="rail-rule"></div>
+          <div class="rail-head-inline">
+            <span class="ic-box is-sm is-crimson" aria-hidden="true"><svg width="14" height="14"><use href="#ic-books"/></svg></span>
+            <span class="rail-num">Phần 01 · Thông tin sản phẩm</span>
+          </div>
+          <div class="rail-label">Chi tiết 2 ấn phẩm trong trọn bộ</div>
+          <p class="rail-note">
+            Cuốn 01: Bản đồ lý thuyết (522 trang)<br />
+            Cuốn 02: Lộ trình thực hành (268 trang)
+          </p>
+        </aside>
+
+        <div class="rail-right">
+          <h2 class="chapter-heading">Trọn bộ Lý thuyết &amp; Thực hành</h2>
+          <p class="chapter-lead">
+            Mỗi cuốn đảm nhận một vai trò bổ trợ chặt chẽ: nắm vững nguyên lý tâm lý học lâm sàng ở Cuốn 1 và tự thực hành từng bước hằng ngày ở Cuốn 2.
+          </p>
+
+          <div class="book-plates-stack">
+            <!-- Book 1 -->
+            <article class="book-plate">
+              <div class="book-plate-media">
+                <img src="https://cdn.hstatic.net/products/200001104906/tri_lieu_nhan_thuc_hanh_vi_-_bia_1_f23999b34b6d45b9ae0676b0d6c6dd4b_master.jpg" alt="Cuốn 1: Lý thuyết MiCBT" />
+              </div>
+              <div class="book-plate-body">
+                <span class="item-kicker">Cuốn 01 — Bản đồ lý thuyết nền tảng</span>
+                <h3 class="book-plate-title">Trị liệu Nhận thức Hành vi Tích hợp Chánh niệm: Nguyên tắc và Thực hành</h3>
+                <p class="book-plate-author">TS. Bruno A. Cayoun (ĐH Tasmania, sáng lập Viện MiCBT)</p>
+                <ul class="book-plate-points">
+                  <li>Lý giải rõ cơ chế tâm trí – cơ thể khiến ta phản ứng tiêu cực trước áp lực.</li>
+                  <li>Chỉ ra cách Chánh niệm giúp “trải nghiệm cảm xúc khó chịu khác đi” thay vì chỉ cố “nghĩ khác đi”.</li>
+                  <li>Cấu trúc <strong>5 phần</strong> logic từ khái niệm nền tảng đến ứng dụng lâm sàng với lo âu, trầm cảm, OCD và huấn luyện chuyên gia.</li>
+                </ul>
+                <div class="colophon-mini">
+                  <div class="colophon-cell"><span>Số trang</span>522 trang</div>
+                  <div class="colophon-cell"><span>Kích thước</span>16 × 24 cm</div>
+                  <div class="colophon-cell"><span>Loại bìa</span>Bìa mềm, tay gấp</div>
+                  <div class="colophon-cell"><span>Năm xuất bản</span>2025</div>
+                  <div class="colophon-cell"><span>Phát hành</span>PHTHTG &amp; LPBooks</div>
+                  <div class="colophon-cell"><span>Dịch &amp; Hiệu đính</span>ThS. Thiện Nhân &amp; ThS. Mai Thị Việt Thắng</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Book 2 -->
+            <article class="book-plate">
+              <div class="book-plate-media">
+                <img src="https://cdn.hstatic.net/products/200001104906/tri_lieu_nhan_thuc_hanh_vi_-_sach_bai_tap_-_bia_1_295fc713670e40e6aecae44516c70453_master.jpg" alt="Cuốn 2: Sách bài tập MiCBT" />
+              </div>
+              <div class="book-plate-body">
+                <span class="item-kicker">Cuốn 02 — Đôi giày thực hành từng bước tại nhà</span>
+                <h3 class="book-plate-title">Sách bài tập MiCBT dành cho Trầm cảm và Lo âu</h3>
+                <p class="book-plate-author">TS. Bruno A. Cayoun &amp; GS. Andrea D. Grabovac (ĐH British Columbia)</p>
+                <ul class="book-plate-points">
+                  <li>Lộ trình tự thực hành từng bước (step-by-step) theo chương trình MiCBT <strong>4 giai đoạn</strong> ngay tại nhà.</li>
+                  <li>Hướng dẫn cụ thể cách đối diện và giảm căng thẳng tinh thần lẫn thể chất do lo âu, trầm cảm.</li>
+                  <li>Văn phong sáng rõ, dễ áp dụng ngay cả với người chưa từng học tâm lý học.</li>
+                </ul>
+                <div class="colophon-mini">
+                  <div class="colophon-cell"><span>Số trang</span>268 trang</div>
+                  <div class="colophon-cell"><span>Kích thước</span>15 × 23 cm</div>
+                  <div class="colophon-cell"><span>Loại bìa</span>Bìa mềm, tay gấp</div>
+                  <div class="colophon-cell"><span>Năm xuất bản</span>2025–2026</div>
+                  <div class="colophon-cell"><span>Phát hành</span>PHTHTG &amp; LPBooks</div>
+                  <div class="colophon-cell"><span>Người dịch</span>ThS. Mai Thị Việt Thắng</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLAR 2: WHY BUY BOTH BOOKS & 4 CLINICAL DIFFERENTIATORS (#F5F2EB) -->
+  <section class="band-paper chapter-pad" id="why-combo">
+    <div class="container">
+      <div class="split-25-75">
+        <aside class="rail-left">
+          <div class="rail-rule"></div>
+          <div class="rail-head-inline">
+            <span class="ic-box is-sm is-crimson" aria-hidden="true"><svg width="14" height="14"><use href="#ic-compass"/></svg></span>
+            <span class="rail-num">Phần 02 · Vì sao nên mua</span>
+          </div>
+          <div class="rail-label">Lý do nên sở hữu trọn bộ 2 cuốn</div>
+        </aside>
+
+        <div class="rail-right">
+          <h2 class="chapter-heading">Bản đồ lý thuyết &amp; Thực hành</h2>
+          <div class="ruled-2col">
+            <article class="ruled-item">
+              <div class="ruled-item-head">
+                <span class="ic-box is-crimson" aria-hidden="true"><svg width="16" height="16"><use href="#ic-compass"/></svg></span>
+                <span class="item-kicker" style="margin:0;">Lý do 01 — Tránh học lệch</span>
+              </div>
+              <h3>Hiểu đúng và làm được</h3>
+              <p>Chỉ đọc cuốn Lý thuyết dễ hiểu cơ chế nhưng khó đổi phản ứng khi áp lực ập đến. Ngược lại, chỉ làm Sách bài tập mà không rõ gốc rễ cảm xúc rất dễ nản và bỏ dở giữa chừng. Đọc đủ 2 cuốn giúp bạn vững cả nền tảng lẫn thực hành.</p>
+            </article>
+
+            <article class="ruled-item">
+              <div class="ruled-item-head">
+                <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-books"/></svg></span>
+                <span class="item-kicker" style="margin:0;">Lý do 02 — Dễ tiếp cận</span>
+              </div>
+              <h3>Bắt đầu nhẹ nhàng</h3>
+              <p>Bạn không cần đọc một mạch hết 790 trang: có thể mở ngay <em>Sách bài tập MiCBT</em> (268 trang) để thực hành theo lộ trình 4 giai đoạn tại nhà, và tra cứu cuốn <em>Nguyên tắc &amp; Thực hành</em> (522 trang) bất cứ khi nào cần đào sâu cơ chế tâm lý hay ứng dụng lâm sàng.</p>
+            </article>
+          </div>
+
+          <div class="editorial-manifesto">
+            <strong>Lý do chuyển ngữ</strong>
+            <p>Nhiều độc giả kiệt sức vì sách phổ thông hời hợt chỉ giúp dịu thoáng qua, trong khi giáo trình ngoại ngữ quá khó tiếp cận. Dự án Phật học Tinh hoa Thế giới cùng đội ngũ Thạc sĩ Tâm lý học đã mua bản quyền và chuyển ngữ trọn bộ MiCBT để mang đến tài liệu chuẩn khoa học, mạch lạc và ứng dụng lâu dài.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="chapter-divider" />
+
+      <div class="split-25-75" id="highlights">
+        <aside class="rail-left">
+          <div class="rail-rule"></div>
+          <div class="rail-head-inline">
+            <span class="ic-box is-sm" aria-hidden="true"><svg width="14" height="14"><use href="#ic-award"/></svg></span>
+            <span class="rail-num">4 Giá trị khác biệt</span>
+          </div>
+          <div class="rail-label">Bốn điểm khác biệt</div>
+        </aside>
+
+        <div class="rail-right">
+          <div class="ruled-2col">
+            <article class="ruled-item">
+              <div class="ruled-item-head">
+                <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-globe"/></svg></span>
+                <span class="item-kicker" style="margin:0;">01 — Thực chứng 22+ năm</span>
+              </div>
+              <h3>Tâm lý học thực chứng</h3>
+              <p>100% phi tôn giáo, đúc kết từ hơn 22 năm nghiên cứu của TS. Bruno A. Cayoun (ĐH Tasmania, Úc) và GS. Andrea D. Grabovac (ĐH British Columbia, Canada), trình bày thuần ngôn ngữ khoa học.</p>
+            </article>
+
+            <article class="ruled-item">
+              <div class="ruled-item-head">
+                <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-shield"/></svg></span>
+                <span class="item-kicker" style="margin:0;">02 — Cơ chế cơ thể</span>
+              </div>
+              <h3>Chuyển hóa từ cơ thể</h3>
+              <p>Giúp nhận diện phản ứng tự động giữa tâm trí và cơ thể, rèn luyện năng lực tiếp xúc tỉnh thức với cảm xúc khó chịu thay vì ép suy nghĩ hay né tránh gây kiệt sức.</p>
+            </article>
+
+            <article class="ruled-item">
+              <div class="ruled-item-head">
+                <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-users"/></svg></span>
+                <span class="item-kicker" style="margin:0;">03 — Đa tầng ứng dụng</span>
+              </div>
+              <h3>Tự rèn luyện &amp; Chuyên môn</h3>
+              <p>Phù hợp từ người đi làm muốn tự điều tiết căng thẳng hằng ngày đến sinh viên, nhà tham vấn và bác sĩ tâm lý tra cứu phác đồ lâm sàng.</p>
+            </article>
+
+            <article class="ruled-item">
+              <div class="ruled-item-head">
+                <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-pen"/></svg></span>
+                <span class="item-kicker" style="margin:0;">04 — Chuẩn thuật ngữ</span>
+              </div>
+              <h3>Chuyển ngữ chuẩn lâm sàng</h3>
+              <p>Biên dịch và hiệu đính bởi <strong>ThS. Thiện Nhân</strong> và <strong>ThS. Mai Thị Việt Thắng (ICCD TP.HCM)</strong>, đảm bảo chuẩn xác thuật ngữ lâm sàng nhưng vẫn sáng rõ, dễ đọc.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLAR 3: WHO IT IS FOR & HIGH-CONTRAST FIT CHECK (#FFFFFF) -->
+  <section class="band-white chapter-pad" id="readers">
+    <div class="container">
+      <div class="split-25-75">
+        <aside class="rail-left">
+          <div class="rail-rule"></div>
+          <div class="rail-head-inline">
+            <span class="ic-box is-sm is-crimson" aria-hidden="true"><svg width="14" height="14"><use href="#ic-users"/></svg></span>
+            <span class="rail-num">Phần 03 · Dành cho ai</span>
+          </div>
+          <div class="rail-label">Những ai nên đọc bộ sách này</div>
+        </aside>
+
+        <div class="rail-right">
+          <h2 class="chapter-heading">Bốn nhóm độc giả chính</h2>
+          <div class="ruled-2col">
+            <article class="reader-item">
+              <span class="item-kicker">Nhóm 01 — Tự chăm sóc tinh thần</span>
+              <h3>Người chịu áp lực cao</h3>
+              <p>Người đi làm, quản lý, sáng tạo có nhịp sống bận rộn, căng thẳng kéo dài và cần một phương pháp khoa học, cụ thể để tự cân bằng cảm xúc tại nhà.</p>
+            </article>
+
+            <article class="reader-item">
+              <span class="item-kicker">Nhóm 02 — Chuyên môn tâm lý</span>
+              <h3>Chuyên gia tâm lý</h3>
+              <p>Nhà tham vấn, trị liệu và bác sĩ tâm lý cần bộ tài liệu tiếng Việt chuẩn thuật ngữ lâm sàng, kết hợp khung lý thuyết 5 phần cùng sách bài tập từng bước.</p>
+            </article>
+
+            <article class="reader-item">
+              <span class="item-kicker">Nhóm 03 — Học thuật</span>
+              <h3>Sinh viên &amp; Học viên</h3>
+              <p>Người học ngành Tâm lý học và Công tác xã hội muốn tiếp cận trực tiếp công trình kinh điển từ chính tác giả sáng lập phương pháp MiCBT.</p>
+            </article>
+
+            <article class="reader-item">
+              <span class="item-kicker">Nhóm 04 — Phi tôn giáo</span>
+              <h3>Người học Chánh niệm khoa học</h3>
+              <p>Muốn hiểu mối liên hệ giữa suy nghĩ, cảm giác cơ thể và cảm xúc qua lăng kính tâm lý học thực chứng, hoàn toàn không pha tạp màu sắc tôn giáo.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <hr class="chapter-divider" />
+
+      <div class="split-25-75" id="fit-check">
+        <aside class="rail-left">
+          <div class="rail-rule"></div>
+          <div class="rail-head-inline">
+            <span class="ic-box is-sm" aria-hidden="true"><svg width="14" height="14"><use href="#ic-check"/></svg></span>
+            <span class="rail-num">Độ phù hợp</span>
+          </div>
+          <div class="rail-label">Phù hợp hay chưa?</div>
+        </aside>
+
+        <div class="rail-right">
+          <div class="fit-ledger">
+            <div class="fit-col is-yes">
+              <div class="fit-col-head">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                <span>Nên đặt mua nếu bạn...</span>
+              </div>
+              <ul class="fit-items">
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                  <div>
+                    <strong>Cần công cụ giảm căng thẳng</strong>
+                    Đang chịu áp lực công việc, lo âu kéo dài và cần lộ trình tự thực hành bền vững tại nhà.
+                  </div>
+                </li>
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                  <div>
+                    <strong>Muốn phương pháp bài bản</strong>
+                    Từng đọc sách self-help bề mặt chỉ dịu vài hôm, nay muốn liệu pháp lâm sàng có cấu trúc.
+                  </div>
+                </li>
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                  <div>
+                    <strong>Chánh niệm phi tôn giáo</strong>
+                    Tiếp cận kỹ năng quan sát cảm xúc hoàn toàn dựa trên nghiên cứu khoa học, không pha tạp tín ngưỡng.
+                  </div>
+                </li>
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-check"/></svg>
+                  <div>
+                    <strong>Học &amp; hành nghề Tâm lý</strong>
+                    Cần giáo trình kèm sách bài tập chuẩn thuật ngữ tiếng Việt để học tập và tham vấn.
+                  </div>
+                </li>
+              </ul>
+              <div class="fit-cta-wrap">
+                <a href="#dat-mua" class="btn-primary" style="width:100%;">Đúng nhu cầu của tôi — Đặt mua trọn bộ</a>
+              </div>
+            </div>
+
+            <div class="fit-col is-no">
+              <div class="fit-col-head">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-x"/></svg>
+                <span>Chưa phù hợp nếu bạn...</span>
+              </div>
+              <ul class="fit-items">
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-x"/></svg>
+                  <div>
+                    <strong>Chỉ đọc giải trí nhanh</strong>
+                    Tìm sách đọc lướt tạo động lực trong 15 phút mà không có ý định tự thực hành bài tập từng bước.
+                  </div>
+                </li>
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-x"/></svg>
+                  <div>
+                    <strong>Muốn kết quả tức thì</strong>
+                    Kỳ vọng hết căng thẳng sau vài trang, chưa sẵn sàng kiên nhẫn quan sát cảm xúc khó chịu.
+                  </div>
+                </li>
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-x"/></svg>
+                  <div>
+                    <strong>Khủng hoảng cấp tính</strong>
+                    Trường hợp cần chẩn đoán, kê đơn và phác đồ y khoa trực tiếp từ bác sĩ chuyên khoa tâm thần.
+                  </div>
+                </li>
+                <li>
+                  <svg width="16" height="16" aria-hidden="true"><use href="#ic-x"/></svg>
+                  <div>
+                    <strong>Tìm sách tâm linh huyền bí</strong>
+                    Thay vì một phương pháp tâm lý học lâm sàng thực chứng có cấu trúc chặt chẽ.
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLAR 4: COPYRIGHT, OXFORD ENDORSEMENT & FAQ (#ECE7D8) -->
+  <section class="band-sand chapter-pad" id="verify-legit">
+    <div class="container">
+      <div class="split-25-75">
+        <aside class="rail-left">
+          <div class="rail-rule"></div>
+          <div class="rail-head-inline">
+            <span class="ic-box is-sm" aria-hidden="true"><svg width="14" height="14"><use href="#ic-shield"/></svg></span>
+            <span class="rail-num">Phần 04 · Bản quyền</span>
+          </div>
+          <div class="rail-label">Ấn bản bản quyền chính hãng</div>
+        </aside>
+
+        <div class="rail-right">
+          <h2 class="chapter-heading">Bản quyền và cam kết</h2>
+          <div class="verify-grid">
+            <div class="verify-card">
+              <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-stamp"/></svg></span>
+              <div>
+                <h3>Bản quyền NXB Tri Thức</h3>
+                <p>Phát hành chính hãng bởi <strong>PHTHTG &amp; LPBooks</strong>, cấp phép bởi <strong>NXB Tri Thức (2025–2026)</strong>. Công ty TNHH Phật học Tinh hoa Thế giới (GPKD: 0110884383).</p>
+              </div>
+            </div>
+
+            <div class="verify-card">
+              <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-award"/></svg></span>
+              <div>
+                <h3>Tác giả đại học Úc &amp; Canada</h3>
+                <p>Công trình của <strong>TS. Bruno A. Cayoun</strong> (ĐH Tasmania, sáng lập Viện MiCBT) và <strong>GS. Andrea D. Grabovac</strong> (ĐH British Columbia).</p>
+              </div>
+            </div>
+
+            <div class="verify-card">
+              <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-pen"/></svg></span>
+              <div>
+                <h3>Chuyển ngữ bởi Thạc sĩ</h3>
+                <p>Dịch và hiệu đính bởi <strong>ThS. Thiện Nhân</strong> và <strong>ThS. Mai Thị Việt Thắng (ICCD TP.HCM)</strong>, giữ nguyên độ chính xác của thuật ngữ lâm sàng.</p>
+              </div>
+            </div>
+
+            <div class="verify-card">
+              <span class="ic-box" aria-hidden="true"><svg width="16" height="16"><use href="#ic-box"/></svg></span>
+              <div>
+                <h3>Đóng gói và Đồng kiểm</h3>
+                <p>Bọc chống sốc + hộp carton bảo vệ góc gáy. Bạn được <strong>mở hộp đồng kiểm COD</strong> trước khi trả tiền và <strong>đổi mới miễn phí 48h</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="oxford-quote-box">
+            <blockquote class="praise-quote">
+              “Hãy giữ cho trái tim và tâm trí luôn cởi mở, bạn sẽ tìm thấy những phương pháp thực hành mang lại sự tự do theo những cách mới mẻ và đáng ngạc nhiên.”
+            </blockquote>
+            <div class="praise-cite">Lời giới thiệu nguyên văn — GS. Mark Williams (Đại học Oxford)</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="chapter-divider" />
+
+      <div class="split-25-75" id="faq">
+        <aside class="rail-left">
+          <div class="rail-rule"></div>
+          <div class="rail-head-inline">
+            <span class="ic-box is-sm is-ink" aria-hidden="true"><svg width="14" height="14"><use href="#ic-books"/></svg></span>
+            <span class="rail-num">Giải đáp nhanh</span>
+          </div>
+          <div class="rail-label">Câu hỏi thường gặp trước khi đặt sách</div>
+        </aside>
+
+        <div class="rail-right">
+          <div class="faq-ruled">
+            <div class="faq-row">
+              <div class="faq-q">Bộ sách dày 790 trang có khó đọc với người không chuyên không?</div>
+              <div class="faq-a">Cuốn Bài tập (268 trang) được viết riêng cho người tự thực hành với hướng dẫn từng bước, do ThS. Mai Thị Việt Thắng chuyển ngữ sáng rõ, gần gũi.</div>
+            </div>
+            <div class="faq-row">
+              <div class="faq-q">Phương pháp MiCBT có mang màu sắc tôn giáo không?</div>
+              <div class="faq-a">Hoàn toàn không. MiCBT là liệu pháp tâm lý học lâm sàng thực chứng từ ĐH Tasmania (Úc) và ĐH British Columbia (Canada), 100% phi tôn giáo.</div>
+            </div>
+            <div class="faq-row">
+              <div class="faq-q">Giá 482.800₫ cho 2 cuốn có đáng đầu tư không?</div>
+              <div class="faq-a">Chi phí thấp hơn một buổi tham vấn tâm lý nhưng bạn sở hữu trọn bộ 790 trang sách bản quyền chính hãng để thực hành và tra cứu trong nhiều năm.</div>
+            </div>
+            <div class="faq-row">
+              <div class="faq-q">Thanh toán thế nào và bao lâu nhận được sách?</div>
+              <div class="faq-a">Thanh toán COD khi nhận hàng, không cần đặt cọc. Giao 1–2 ngày tại Hà Nội &amp; TP.HCM, 3–4 ngày toàn quốc và bạn được mở hộp kiểm tra sách cùng shipper.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLAR 5: ORDER DESK WITH ICON-EQUIPPED SPEC ROWS (#dat-mua) -->
+  <section class="order-band" id="dat-mua">
+    <div class="container">
+      <div class="order-header">
+        <div>
+          <span class="rail-num" style="margin-bottom:6px;">Phần 05 · Đặt hàng trực tiếp (COD)</span>
+          <h2>Đặt mua Combo Trị liệu Nhận thức Hành vi Tích hợp Chánh niệm (MiCBT)</h2>
+        </div>
+        <a href="https://zalo.me/0902288526" target="_blank" rel="noopener" class="btn-zalo">
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-zalo"/></svg>
+          <span>Tư vấn Zalo: 090 228 8526</span>
+        </a>
+      </div>
+
+      <div class="order-grid">
+        <!-- Left: Compact Icon-Equipped Product Summary -->
+        <div class="colophon-desk">
+          <div class="colophon-title">Hồ sơ ấn bản · Thông số trọn bộ</div>
+
+          <div class="summary-book-row">
+            <img src="https://cdn.hstatic.net/products/200001104906/b__s_ch_tr__li_u_nh_n_th_c_h_nh_vi_0306058edb404058a682db19d1a36beb_master.jpg" alt="Combo 2 cuốn MiCBT" />
+            <div>
+              <div style="font-size:16px;font-weight:700;line-height:1.35;">Combo MiCBT (2 cuốn bản quyền)</div>
+              <div style="font-size:13px;color:var(--ink-muted);margin-top:2px;">Cuốn 1: 522 trang<br />Cuốn 2: 268 trang</div>
+              <div class="summary-price-line">
+                <span class="price-now-light">482.800₫</span>
+                <span class="price-old-light">568.000₫</span>
+                <span class="badge-save-light">-15%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-ledger">
+            <div class="spec-row">
+              <span class="spec-label">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-books"/></svg>
+                <span>Quy cách</span>
+              </span>
+              <span class="spec-val">2 cuốn (Tổng 790 trang)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-ruler"/></svg>
+                <span>Khổ &amp; Bìa</span>
+              </span>
+              <span class="spec-val">16×24 cm &amp; 15×23 cm<br />Bìa mềm tay gấp</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-stamp"/></svg>
+                <span>Xuất bản</span>
+              </span>
+              <span class="spec-val">PHTHTG &amp; LPBooks<br />Cấp phép: NXB Tri Thức</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-box"/></svg>
+                <span>Đóng gói</span>
+              </span>
+              <span class="spec-val">Bọc chống sốc + hộp carton<br />bảo vệ góc gáy</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ic-shield"/></svg>
+                <span>Bảo hành</span>
+              </span>
+              <span class="spec-val">Mở hộp đồng kiểm COD<br />Đổi mới miễn phí trong 48h</span>
+            </div>
+          </div>
+
+          <div class="disclaimer-box">
+            <strong>Lưu ý:</strong> Sách tâm lý học thực chứng hỗ trợ tự lực rèn luyện và điều tiết cảm xúc; không thay thế chẩn đoán hay phác đồ điều trị y khoa của bác sĩ chuyên khoa.
+          </div>
+        </div>
+
+        <!-- Right: COD Checkout Form -->
+        <div class="order-form-desk">
+          <h3>Thông tin nhận sách (COD)</h3>
+          <p class="order-form-lead">Điền thông tin bên dưới. Nhân viên sẽ gọi điện xác nhận trước khi gửi sách.</p>
+
+          <form id="checkoutForm" onsubmit="submitOrder(event)">
+            <div class="form-2col">
+              <div class="field">
+                <label for="cusName">Họ và tên *</label>
+                <input type="text" id="cusName" placeholder="VD: Nguyễn Minh Anh" required />
+              </div>
+              <div class="field">
+                <label for="cusPhone">Số điện thoại nhận hàng *</label>
+                <input type="tel" id="cusPhone" placeholder="VD: 0902 288 526" required />
+              </div>
+            </div>
+
+            <div class="form-2col">
+              <div class="field">
+                <label for="provinceSelect">Tỉnh / Thành phố *</label>
+                <select id="provinceSelect" required onchange="onProvinceChange()">
+                  <option value="">-- Chọn Tỉnh / Thành phố --</option>
+                  <option value="HN">TP. Hà Nội</option>
+                  <option value="HCM">TP. Hồ Chí Minh</option>
+                  <option value="DN">TP. Đà Nẵng</option>
+                  <option value="HP">TP. Hải Phòng</option>
+                  <option value="CT">TP. Cần Thơ</option>
+                  <option value="BD">Bình Dương</option>
+                  <option value="DNA">Đồng Nai</option>
+                  <option value="KH">Khánh Hòa</option>
+                  <option value="OTHER">Tỉnh / Thành phố khác</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="districtSelect">Quận / Huyện *</label>
+                <select id="districtSelect" required>
+                  <option value="">-- Chọn Quận / Huyện --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="streetAddr">Địa chỉ cụ thể (Số nhà, tên đường, phường/xã) *</label>
+              <input type="text" id="streetAddr" placeholder="VD: Số 85 Phố Trung Kính, Phường Yên Hòa" required />
+            </div>
+
+            <div class="field">
+              <label for="orderNote">Ghi chú giao hàng (tùy chọn)</label>
+              <textarea id="orderNote" rows="2" placeholder="VD: Giao giờ hành chính, gọi trước khi giao..."></textarea>
+            </div>
+
+            <div class="qty-strip">
+              <div class="qty-label">Số lượng Combo (2 cuốn/bộ)</div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" id="qtyMinus" onclick="changeQty(-1)" disabled aria-label="Giảm số lượng">−</button>
+                <span class="qty-val" id="qtyVal">1</span>
+                <button type="button" class="qty-btn" id="qtyPlus" onclick="changeQty(1)" aria-label="Tăng số lượng">+</button>
+              </div>
+            </div>
+
+            <div class="calc-ledger">
+              <div class="calc-row">
+                <span id="subtotalLabel">Combo MiCBT (2 cuốn) × 1</span>
+                <span id="subtotalVal">482.800₫</span>
+              </div>
+              <div class="calc-row is-save">
+                <span>Tiết kiệm so với giá bìa lẻ</span>
+                <span id="discountVal">-85.200₫</span>
+              </div>
+              <div class="calc-row">
+                <span id="shipLabel">Phí giao hàng dự kiến</span>
+                <span id="shipVal">25.000₫</span>
+              </div>
+              <div class="calc-row is-total">
+                <span>Tổng thanh toán (COD)</span>
+                <span id="totalVal">507.800₫</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-cod" id="submitOrderBtn">
+              Đặt mua trọn bộ COD — 507.800₫
+            </button>
+
+            <ul class="cod-notes">
+              <li>
+                <svg width="14" height="14" aria-hidden="true"><use href="#ic-check"/></svg>
+                <span>Không cần đặt cọc, mở hộp đồng kiểm trước khi thanh toán</span>
+              </li>
+              <li>
+                <svg width="14" height="14" aria-hidden="true"><use href="#ic-check"/></svg>
+                <span>Miễn phí giao hàng toàn quốc khi đặt từ 2 bộ trở lên</span>
+              </li>
+              <li>
+                <svg width="14" height="14" aria-hidden="true"><use href="#ic-check"/></svg>
+                <span>Hỗ trợ trực tiếp Zalo: 090 228 8526</span>
+              </li>
+            </ul>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT 2-COLUMN LIGHT FOOTER (#F5F2EB) — ZERO EXTERNAL LINKS -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="logo-plaque">
+            <img src="https://cdn.hstatic.net/themes/200001104906/1001430937/14/logo.png?v=398" alt="Phật học Tinh hoa Thế giới" />
+          </a>
+          <svg width="134" height="50" viewBox="0 0 210 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Đã thông báo Bộ Công Thương">
+            <rect x="2" y="2" width="206" height="74" rx="10" fill="#1C75BC"/>
+            <rect x="6" y="6" width="198" height="66" rx="7" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.45"/>
+            <circle cx="38" cy="39" r="22" fill="#FFFFFF"/>
+            <circle cx="38" cy="39" r="18" fill="#1C75BC"/>
+            <path d="M29 39.5L35.2 45.5L47.5 32.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="70" y="34" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14.5" font-weight="700">ĐÃ THÔNG BÁO</text>
+            <text x="70" y="53" fill="#E3F2FD" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="600">BỘ CÔNG THƯƠNG</text>
+          </svg>
+        </div>
+
+        <div class="footer-col">
+          <h5>Thông tin đơn vị phát hành</h5>
+          <ul class="footer-contact">
+            <li><strong>CÔNG TY TNHH PHẬT HỌC TINH HOA THẾ GIỚI</strong> (GPKD: 0110884383 — Sở KH&amp;ĐT TP. Hà Nội)</li>
+            <li>Hà Nội: Số 85 Phố Trung Kính, P. Yên Hòa, TP. Hà Nội</li>
+            <li>TP.HCM: Chùa Hương Nghiêm, 184/8 Lê Đình Cẩn, P. Tân Tạo, TP.HCM</li>
+            <li>Hotline: <a href="tel:0902288526"><strong>090 228 8526</strong></a> — Email: phathoctinhhoathegioi@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <div class="container">
+        Copyright © 2026 Phật học Tinh hoa Thế giới. Sách bản quyền chính hãng.
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING COMPACT ZALO + BACK-TO-TOP -->
+  <div class="floating-rail">
+    <a href="https://zalo.me/0902288526" target="_blank" rel="noopener" class="fab-zalo" title="Liên hệ Zalo: 090 228 8526" aria-label="Liên hệ Zalo 090 228 8526">
+      <svg width="30" height="30" aria-hidden="true"><use href="#icon-zalo"/></svg>
+    </a>
+    <button type="button" class="fab-top" id="backToTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Quay lại đầu trang" aria-label="Quay lại đầu trang">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+  </div>
+
+  <script>
+    const UNIT_PRICE = 482800;
+    const UNIT_SAVE = 85200;
+    let qty = 1;
+
+    const DISTRICTS = {
+      HN: ["Quận Cầu Giấy", "Quận Ba Đình", "Quận Đống Đa", "Quận Hai Bà Trưng", "Quận Hoàn Kiếm", "Quận Thanh Xuân", "Quận Tây Hồ", "Quận Hoàng Mai", "Quận Long Biên", "Quận Nam Từ Liêm", "Quận Bắc Từ Liêm", "Quận Hà Đông", "Huyện / Thị xã khác (Hà Nội)"],
+      HCM: ["Quận 1", "Quận 3", "Quận 4", "Quận 5", "Quận 7", "Quận 10", "Quận Bình Thạnh", "Quận Phú Nhuận", "Quận Tân Bình", "Quận Tân Phú", "Quận Bình Tân", "Quận Gò Vấp", "TP. Thủ Đức", "Huyện khác (TP.HCM)"],
+      DN: ["Quận Hải Châu", "Quận Thanh Khê", "Quận Sơn Trà", "Quận Ngũ Hành Sơn", "Quận Liên Chiểu", "Quận Cẩm Lệ", "Huyện Hòa Vang"],
+      HP: ["Quận Hồng Bàng", "Quận Ngô Quyền", "Quận Lê Chân", "Quận Hải An", "Quận Kiến An", "Huyện / Quận khác (Hải Phòng)"],
+      CT: ["Quận Ninh Kiều", "Quận Bình Thủy", "Quận Cái Răng", "Quận Ô Môn", "Huyện / Quận khác (Cần Thơ)"],
+      BD: ["TP. Thủ Dầu Một", "TP. Dĩ An", "TP. Thuận An", "TP. Tân Uyên", "Thị xã / Huyện khác"],
+      DNA: ["TP. Biên Hòa", "TP. Long Khánh", "Huyện Long Thành", "Huyện Nhơn Trạch", "Huyện khác"],
+      KH: ["TP. Nha Trang", "TP. Cam Ranh", "Thị xã Ninh Hòa", "Huyện khác"],
+      OTHER: ["Khu vực Trung tâm / Thành phố", "Khu vực Thị xã / Huyện"]
+    };
+
+    function formatVND(num) {
+      return num.toLocaleString("vi-VN") + "₫";
+    }
+
+    function swapImg(btn, src, isPortrait, captionText) {
+      const box = document.getElementById("mainImgBox");
+      document.getElementById("mainImg").src = src;
+      box.classList.toggle("fit-contain", !!isPortrait);
+      if (captionText) {
+        document.getElementById("plateLabel").textContent = captionText;
+      }
+      document.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function onProvinceChange() {
+      const prov = document.getElementById("provinceSelect").value;
+      const distEl = document.getElementById("districtSelect");
+      distEl.innerHTML = '<option value="">-- Chọn Quận / Huyện --</option>';
+      if (DISTRICTS[prov]) {
+        DISTRICTS[prov].forEach(d => {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          distEl.appendChild(opt);
+        });
+      }
+      updatePricing();
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById("qtyVal").textContent = qty;
+      document.getElementById("qtyMinus").disabled = (qty <= 1);
+      updatePricing();
+    }
+
+    function updatePricing() {
+      const prov = document.getElementById("provinceSelect").value;
+      const subtotal = UNIT_PRICE * qty;
+      const save = UNIT_SAVE * qty;
+      let shipFee = 25000;
+      let shipText = "25.000₫ (Chọn Tỉnh/TP)";
+
+      if (qty >= 2) {
+        shipFee = 0;
+        shipText = "Miễn phí (0₫)";
+      } else if (prov && prov !== "HN" && prov !== "HCM") {
+        shipFee = 30000;
+        shipText = "30.000₫";
+      } else if (prov === "HN" || prov === "HCM") {
+        shipFee = 25000;
+        shipText = "25.000₫";
+      }
+
+      const total = subtotal + shipFee;
+      document.getElementById("subtotalLabel").textContent = `Combo MiCBT (2 cuốn) × ${qty}`;
+      document.getElementById("subtotalVal").textContent = formatVND(subtotal);
+      document.getElementById("discountVal").textContent = "-" + formatVND(save);
+      document.getElementById("shipVal").textContent = shipText;
+      document.getElementById("totalVal").textContent = formatVND(total);
+      document.getElementById("submitOrderBtn").textContent = `Đặt mua trọn bộ COD — ${formatVND(total)}`;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById("cusName").value;
+      const phone = document.getElementById("cusPhone").value;
+      const total = document.getElementById("totalVal").textContent;
+      alert(`Cảm ơn ${name}!\nĐơn đặt mua ${qty} bộ Combo MiCBT (${total}) đã được ghi nhận.\nNhân viên sẽ liên hệ số ${phone} để xác nhận trước khi gửi sách.`);
+    }
+
+    const topBtn = document.getElementById("backToTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 360) topBtn.classList.add("visible");
+      else topBtn.classList.remove("visible");
+    });
+
+    updatePricing();
+  </script>
+</body>
+</html>
