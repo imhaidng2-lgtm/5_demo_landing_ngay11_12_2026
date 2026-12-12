@@ -279,10 +279,6 @@
           <span class="ty-kicker">Xác nhận đơn hàng COD</span>
           <h1 class="ty-title">Cảm ơn <span id="tyName">quý độc giả</span> đã đặt mua!</h1>
           <p class="ty-sub">Đơn đặt mua <strong>Combo sách MiCBT (2 cuốn bản quyền)</strong> đã được ghi nhận. Nhân viên sẽ gọi xác nhận qua số <strong id="tyPhoneHero">của bạn</strong> trước khi đóng gói gửi đi.</p>
-          <div class="order-code-pill">
-            <span>Mã đơn:</span>
-            <strong id="tyOrderCode">MICBT-C-000000</strong>
-          </div>
         </div>
 
         <div class="ty-body">
@@ -410,8 +406,6 @@
         totalNumeric: 507800,
         variant: VARIANT_KEY
       };
-
-      document.getElementById("tyOrderCode").textContent = order.orderCode || fallbackCode;
       document.getElementById("tyName").textContent = order.name || "quý độc giả";
       document.getElementById("tyPhoneHero").textContent = order.phone || "của bạn";
       document.getElementById("tyRecName").textContent = order.name || "Quý độc giả";
