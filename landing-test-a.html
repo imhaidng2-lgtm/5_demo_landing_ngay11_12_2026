@@ -1924,10 +1924,36 @@
 
     function submitOrder(e) {
       e.preventDefault();
-      const name = document.getElementById("cusName").value;
-      const phone = document.getElementById("cusPhone").value;
-      const total = document.getElementById("totalVal").textContent;
-      alert("Cảm ơn " + name + "!\nĐơn đặt mua " + qty + " bộ Combo MiCBT (" + total + ") đã được ghi nhận.\nNhân viên sẽ liên hệ số " + phone + " để xác nhận trước khi gửi sách.");
+      const name = (document.getElementById("cusName")?.value || "").trim();
+      const phone = (document.getElementById("cusPhone")?.value || "").trim();
+      const provEl = document.getElementById("provinceSelect");
+      const distEl = document.getElementById("districtSelect");
+      const provText = provEl && provEl.selectedIndex > 0 ? provEl.options[provEl.selectedIndex].text : "";
+      const distText = distEl && distEl.selectedIndex > 0 ? distEl.options[distEl.selectedIndex].text : "";
+      const street = (document.getElementById("streetAddr")?.value || "").trim();
+      const note = (document.getElementById("orderNote")?.value || "").trim();
+      const addrParts = [street, distText, provText].filter(Boolean);
+      const totalStr = document.getElementById("totalVal")?.textContent || "507.800₫";
+      const totalNum = parseInt(totalStr.replace(/[^0-9]/g, ""), 10) || 507800;
+      const orderPayload = {
+        orderCode: "MICBT-A-" + String(Date.now()).slice(-6),
+        name: name || "quý độc giả",
+        phone: phone,
+        address: addrParts.join(", "),
+        note: note,
+        qty: typeof qty !== "undefined" ? qty : 1,
+        subtotal: document.getElementById("subtotalVal")?.textContent || "482.800₫",
+        discount: document.getElementById("discountVal")?.textContent || "-85.200₫",
+        ship: document.getElementById("shipVal")?.textContent || "25.000₫",
+        total: totalStr,
+        totalNumeric: totalNum,
+        variant: "landing-test-a"
+      };
+      try {
+        sessionStorage.setItem("micbt_last_order_landing-test-a", JSON.stringify(orderPayload));
+        sessionStorage.setItem("micbt_last_order", JSON.stringify(orderPayload));
+      } catch (err) {}
+      window.location.href = "./thank-you-a.html";
     }
 
     const topBtn = document.getElementById("backToTopBtn");

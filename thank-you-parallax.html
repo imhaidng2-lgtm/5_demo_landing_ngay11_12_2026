@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Đặt hàng thành công — Combo MiCBT (Mẫu 1 — Parallax Editorial)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EDE2;
+      --ink: #1D2421;
+      --ink-body: #3E4A44;
+      --ink-muted: #66756D;
+      --rule: #D9DFDB;
+      --rule-strong: #BFCAC4;
+      --accent: #165B4C;
+      --accent-hover: #0F4539;
+      --accent-soft: #DEEDE8;
+      --brand-primary: #165B4C;
+      --price-red: #C81E1E;
+      --ok: #0E7A5F;
+      --ok-soft: #E6F6F1;
+      --zalo: #0068FF;
+      --zalo-hover: #0052CC;
+      --radius: 6px;
+      --btn-radius: 5px;
+      --font-head: "Merriweather", Georgia, serif;
+      --font-body: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-logo { height: 40px; width: auto; object-fit: contain; }
+    .hotline-pill {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      padding: 6px 12px;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--btn-radius);
+      background: var(--surface-alt);
+      white-space: nowrap;
+    }
+    main { flex: 1; padding: 32px 0 44px; }
+    .ty-card {
+      background: var(--surface);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+    }
+    .ty-hero {
+      background: var(--ok-soft);
+      border-bottom: 1px solid var(--rule);
+      padding: 28px 28px 24px;
+      text-align: center;
+    }
+    .ty-check {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ty-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ok);
+      margin-bottom: 6px;
+    }
+    .ty-title {
+      font-family: var(--font-head);
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .ty-sub {
+      font-size: 15px;
+      color: var(--ink-body);
+      max-width: 580px;
+      margin: 0 auto 14px;
+    }
+    .order-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--btn-radius);
+      padding: 7px 14px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .order-code-pill strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .ty-body { padding: 26px 28px; display: grid; gap: 22px; }
+    .ty-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    .panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .panel-title {
+      font-family: var(--font-head);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .product-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .product-mini img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: var(--btn-radius);
+      flex-shrink: 0;
+    }
+    .product-mini-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .product-mini-meta { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+    .info-rows { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { color: var(--ink-muted); flex-shrink: 0; }
+    .info-val { font-weight: 600; color: var(--ink); text-align: right; word-break: break-word; }
+    .info-row.is-save .info-val { color: var(--ok); }
+    .info-row.is-total {
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: none;
+      margin-top: 4px;
+      padding-top: 10px;
+      font-size: 16.5px;
+    }
+    .info-row.is-total .info-label { font-weight: 700; color: var(--ink); }
+    .info-row.is-total .info-val { font-weight: 800; color: var(--price-red); font-variant-numeric: tabular-nums; }
+    .steps-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .step-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-item h3 { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .step-item p { font-size: 13px; color: var(--ink-body); line-height: 1.5; }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .btn-zalo, .btn-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--btn-radius);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-zalo { background: var(--zalo); color: #FFFFFF; }
+    .btn-zalo:hover { background: var(--zalo-hover); transform: translateY(-1px); }
+    .btn-back {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--rule-strong);
+    }
+    .btn-back:hover { background: var(--surface-alt); border-color: var(--ink); }
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 16px 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 720px) {
+      main { padding: 18px 0 28px; }
+      .ty-hero { padding: 22px 16px 18px; }
+      .ty-body { padding: 18px 16px; gap: 16px; }
+      .ty-grid, .steps-list { grid-template-columns: 1fr; }
+      .cta-group { flex-direction: column; }
+      .btn-zalo, .btn-back { width: 100%; }
+      .brand-logo { height: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="./demo-parallax-style.html" class="brand-link">
+        <img src="https://cdn.hstatic.net/themes/200001104906/1001430937/14/logo.png?v=398" alt="Phật học Tinh hoa Thế giới" class="brand-logo" />
+      </a>
+      <a href="tel:0902288526" class="hotline-pill">Hotline: 090 228 8526</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="ty-card">
+        <div class="ty-hero">
+          <div class="ty-check" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="ty-kicker">Xác nhận đơn hàng COD</span>
+          <h1 class="ty-title">Cảm ơn <span id="tyName">quý độc giả</span> đã đặt mua!</h1>
+          <p class="ty-sub">Đơn đặt mua <strong>Combo sách MiCBT (2 cuốn bản quyền)</strong> đã được ghi nhận. Nhân viên sẽ gọi xác nhận qua số <strong id="tyPhoneHero">của bạn</strong> trước khi đóng gói gửi đi.</p>
+          <div class="order-code-pill">
+            <span>Mã đơn:</span>
+            <strong id="tyOrderCode">MICBT-P1-000000</strong>
+          </div>
+        </div>
+
+        <div class="ty-body">
+          <div class="ty-grid">
+            <section class="panel">
+              <h2 class="panel-title">Thông tin nhận sách</h2>
+              <div class="info-rows">
+                <div class="info-row">
+                  <span class="info-label">Người nhận</span>
+                  <span class="info-val" id="tyRecName">Khách hàng MiCBT</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Số điện thoại</span>
+                  <span class="info-val" id="tyRecPhone">Chưa có dữ liệu</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Địa chỉ giao hàng</span>
+                  <span class="info-val" id="tyRecAddr">Sẽ xác nhận khi gọi điện</span>
+                </div>
+                <div class="info-row" id="tyNoteRow" style="display:none;">
+                  <span class="info-label">Ghi chú giao hàng</span>
+                  <span class="info-val" id="tyRecNote"></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Hình thức thanh toán</span>
+                  <span class="info-val">COD — Mở hộp đồng kiểm</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <h2 class="panel-title">Chi tiết đơn hàng</h2>
+              <div class="product-mini">
+                <img src="https://cdn.hstatic.net/products/200001104906/b__s_ch_tr__li_u_nh_n_th_c_h_nh_vi_0306058edb404058a682db19d1a36beb_master.jpg" alt="Combo sách MiCBT" />
+                <div>
+                  <div class="product-mini-name">Combo Trị liệu Nhận thức Hành vi Tích hợp Chánh niệm (MiCBT)</div>
+                  <div class="product-mini-meta">Trọn bộ 2 cuốn (790 trang) · Bản quyền NXB Tri Thức</div>
+                </div>
+              </div>
+              <div class="info-rows">
+                <div class="info-row">
+                  <span class="info-label" id="tyQtyLabel">Combo MiCBT (2 cuốn) × 1</span>
+                  <span class="info-val" id="tySubtotal">482.800₫</span>
+                </div>
+                <div class="info-row is-save">
+                  <span class="info-label">Tiết kiệm (-15%)</span>
+                  <span class="info-val" id="tyDiscount">-85.200₫</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Phí giao hàng</span>
+                  <span class="info-val" id="tyShip">25.000₫</span>
+                </div>
+                <div class="info-row is-total">
+                  <span class="info-label">Tổng thanh toán COD</span>
+                  <span class="info-val" id="tyTotal">507.800₫</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section>
+            <ol class="steps-list">
+              <li class="step-item">
+                <span class="step-num">1</span>
+                <h3>Xác nhận đơn hàng</h3>
+                <p>Nhân viên gọi xác nhận địa chỉ &amp; thời gian nhận thuận tiện nhất cho bạn.</p>
+              </li>
+              <li class="step-item">
+                <span class="step-num">2</span>
+                <h3>Đóng gói chống sốc</h3>
+                <p>Sách được bọc chống sốc và đóng hộp carton chắc chắn, bảo vệ góc gáy nguyên vẹn.</p>
+              </li>
+              <li class="step-item">
+                <span class="step-num">3</span>
+                <h3>Đồng kiểm &amp; thanh toán</h3>
+                <p>Giao 1–2 ngày (HN, TP.HCM) · 3–4 ngày (Tỉnh). Mở hộp kiểm tra đủ 2 cuốn rồi mới trả tiền.</p>
+              </li>
+            </ol>
+          </section>
+
+          <div class="cta-group">
+            <a href="https://zalo.me/0902288526" target="_blank" rel="noopener" class="btn-zalo">
+              <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#FFFFFF"/>
+                <path d="M24 9C15.2 9 8 15.2 8 23c0 4.2 2 8 5.4 10.6-.3 2-1.2 4-2.3 5.3 2.6-.2 5.5-1.1 7.6-2.3 1.7.4 3.5.6 5.3.6 8.8 0 16-6.2 16-14.2S32.8 9 24 9z" fill="#0068FF"/>
+                <text x="24" y="27.2" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="11" font-weight="800">Zalo</text>
+              </svg>
+              <span>Cần đổi thông tin? Nhắn Zalo: 090 228 8526</span>
+            </a>
+            <a href="./demo-parallax-style.html" class="btn-back">← Quay lại trang giới thiệu sách</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      CÔNG TY TNHH PHẬT HỌC TINH HOA THẾ GIỚI · Hotline: <strong>090 228 8526</strong> · Sách bản quyền chính hãng
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var VARIANT_KEY = "demo-parallax-style";
+      var CODE_PREFIX = "MICBT-P1";
+      var data = null;
+      try {
+        var raw = sessionStorage.getItem("micbt_last_order_" + VARIANT_KEY) || sessionStorage.getItem("micbt_last_order");
+        if (raw) data = JSON.parse(raw);
+      } catch (err) {}
+
+      var fallbackCode = CODE_PREFIX + "-" + String(Date.now()).slice(-6);
+      var order = data || {
+        orderCode: fallbackCode,
+        name: "quý độc giả",
+        phone: "090 xxx xxxx",
+        address: "Sẽ xác nhận khi gọi điện",
+        note: "",
+        qty: 1,
+        subtotal: "482.800₫",
+        discount: "-85.200₫",
+        ship: "25.000₫",
+        total: "507.800₫",
+        totalNumeric: 507800,
+        variant: VARIANT_KEY
+      };
+
+      document.getElementById("tyOrderCode").textContent = order.orderCode || fallbackCode;
+      document.getElementById("tyName").textContent = order.name || "quý độc giả";
+      document.getElementById("tyPhoneHero").textContent = order.phone || "của bạn";
+      document.getElementById("tyRecName").textContent = order.name || "Quý độc giả";
+      document.getElementById("tyRecPhone").textContent = order.phone || "Sẽ xác nhận";
+      document.getElementById("tyRecAddr").textContent = order.address || "Sẽ xác nhận khi gọi điện";
+      if (order.note && order.note.trim()) {
+        document.getElementById("tyNoteRow").style.display = "flex";
+        document.getElementById("tyRecNote").textContent = order.note.trim();
+      }
+      document.getElementById("tyQtyLabel").textContent = "Combo MiCBT (2 cuốn) × " + (order.qty || 1);
+      document.getElementById("tySubtotal").textContent = order.subtotal || "482.800₫";
+      document.getElementById("tyDiscount").textContent = order.discount || "-85.200₫";
+      document.getElementById("tyShip").textContent = order.ship || "25.000₫";
+      document.getElementById("tyTotal").textContent = order.total || "507.800₫";
+
+      // Conversion Tracking payload ready for GTM / GA4 / Meta Pixel / TikTok Pixel
+      window.MICBT_ORDER = order;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "purchase",
+        landing_variant: VARIANT_KEY,
+        transaction_id: order.orderCode || fallbackCode,
+        currency: "VND",
+        value: order.totalNumeric || 507800,
+        items: [{
+          item_id: "COMBO-MICBT-2",
+          item_name: "Combo MiCBT (2 cuon)",
+          quantity: order.qty || 1,
+          price: 482800
+        }]
+      });
+    })();
+  </script>
+</body>
+</html>
