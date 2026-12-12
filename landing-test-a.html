@@ -23,6 +23,10 @@
       --navy: #1A365D;
       --navy-hover: #102442;
       --navy-tint: #EEF3F9;
+      --price-red: #B91C1C;
+      --save-green: #0F766E;
+      --cta-accent: #C2571A;
+      --cta-accent-hover: #9F4312;
       --zalo: #0068FF;
       --zalo-hover: #0052CC;
       --font-serif: "Merriweather", Georgia, "Times New Roman", serif;
@@ -121,7 +125,7 @@
       border-bottom-color: var(--ochre);
     }
     .nav-cta {
-      background: var(--navy);
+      background: var(--cta-accent);
       color: var(--surface);
       font-size: 13.5px;
       font-weight: 600;
@@ -130,7 +134,7 @@
       transition: background var(--ease);
       white-space: nowrap;
     }
-    .nav-cta:hover { background: var(--navy-hover); }
+    .nav-cta:hover { background: var(--cta-accent-hover); }
 
     /* SECTION COMMON */
     .sec {
@@ -259,7 +263,7 @@
     .price-current {
       font-size: 32px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--price-red);
       letter-spacing: -0.025em;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
@@ -272,7 +276,7 @@
       font-variant-numeric: tabular-nums;
     }
     .price-badge {
-      background: var(--ochre-deep);
+      background: var(--save-green);
       color: #FFFFFF;
       font-size: 12.5px;
       font-weight: 700;
@@ -307,7 +311,7 @@
       margin-bottom: 0;
     }
     .btn-navy {
-      background: var(--navy);
+      background: var(--cta-accent);
       color: #FFFFFF;
       border: none;
       padding: 13px 22px;
@@ -322,7 +326,7 @@
       transition: background var(--ease), transform var(--ease);
     }
     .btn-navy:hover {
-      background: var(--navy-hover);
+      background: var(--cta-accent-hover);
       transform: translateY(-1px);
     }
     .btn-zalo {
@@ -948,14 +952,14 @@
       color: var(--ink-body);
       font-variant-numeric: tabular-nums;
     }
-    .t-row.t-save { color: var(--ochre-deep); font-weight: 700; }
+    .t-row.t-save { color: var(--save-green); font-weight: 700; }
     .t-row.t-total {
       border-top: 1.5px solid var(--rule-strong);
       margin-top: 6px;
       padding-top: 10px;
       font-size: 18.5px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--price-red);
     }
     .cod-notes {
       list-style: none;
